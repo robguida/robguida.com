@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ardit Mana Had the Ideas Before He Had AI &#x2014; Robert Guida</title>
+<meta name="description" content="For more than thirty years, when I&#x2019;ve had an idea for a piece of software, I&#x2019;ve been able to sit down and write enough code to see if the thing works.">
+<link rel="canonical" href="https://robguida.com/writing/ardit-mana-had-the-ideas-before-ai.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://robguida.com/writing/ardit-mana-had-the-ideas-before-ai.html">
+<meta property="og:title" content="Ardit Mana Had the Ideas Before He Had AI">
+<meta property="og:description" content="For more than thirty years, when I&#x2019;ve had an idea for a piece of software, I&#x2019;ve been able to sit down and write enough code to see if the thing works.">
+<meta property="og:image" content="https://robguida.com/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Robert Guida, smiling, in a grey jacket and light-blue open-collar shirt, against a dark blue background.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+    :root{
+      --paper:#F7F8FA;
+      --ink:#1A1F26;
+      --navy:#0F2A44;
+      --navy-lt:#1B4A73;
+      --rule:#DCE1E8;
+      --muted:#4A5462;
+    }
+    body,.rg{
+      background:var(--paper);
+      color:var(--ink);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,
+                  "Helvetica Neue",Helvetica,Arial,sans-serif;
+      font-size:18px;
+      line-height:1.6;
+      text-align:left;
+    }
+    body{margin:0;-webkit-text-size-adjust:100%;}
+    .rg,.rg *{box-sizing:border-box;}
+    .rg{overflow-wrap:break-word;}
+    .rg p{margin:0 0 1.15rem;}
+    .rg a{color:var(--navy);text-decoration:underline;text-underline-offset:2px;}
+    .rg a:hover,.rg a:focus{color:var(--navy-lt);}
+    .rg :focus-visible{outline:2px solid var(--navy-lt);outline-offset:3px;}
+    .wrap{max-width:44rem;margin:0 auto;padding:0 1.5rem;}
+    .site-head{position:relative;overflow:hidden;color:var(--paper);
+               padding:.75rem 0 clamp(2.5rem,7vw,4rem);
+               background:radial-gradient(ellipse 70% 90% at 100% 0,rgba(27,74,115,.55) 0,rgba(27,74,115,0) 70%),
+                          radial-gradient(ellipse 60% 70% at 0 100%,rgba(15,42,68,.7) 0,rgba(15,42,68,0) 70%),
+                          #000819;
+               border-bottom:1px solid rgba(200,212,226,.18);}
+    .site-head::before{content:"";position:absolute;inset:0;pointer-events:none;
+               background:linear-gradient(rgba(200,212,226,.06) 1px,transparent 1px) 0 0 / 2rem 2rem,
+                          linear-gradient(90deg,rgba(200,212,226,.06) 1px,transparent 1px) 0 0 / 2rem 2rem;
+               -webkit-mask-image:linear-gradient(200deg,#000 0,rgba(0,0,0,.5) 35%,transparent 75%);
+                       mask-image:linear-gradient(200deg,#000 0,rgba(0,0,0,.5) 35%,transparent 75%);}
+    .site-head .wrap{position:relative;}
+    .site-head :focus-visible{outline-color:#FFFFFF;}
+    .rg .masthead{display:flex;align-items:center;gap:1rem;min-height:2.75rem;
+              margin:0 0 clamp(2.25rem,7vw,3.75rem);}
+    .masthead::after{content:"";flex:1;height:1px;background:rgba(200,212,226,.25);}
+    .rg .masthead a{font-size:clamp(1.3rem,4.4vw,1.75rem);line-height:1.15;letter-spacing:.005em;
+               white-space:nowrap;color:var(--paper);text-decoration:none;
+               padding-left:.7rem;border-left:3px solid var(--navy-lt);}
+    .masthead .wm-first{font-weight:300;color:#C8D4E2;}
+    .masthead .wm-last{font-weight:700;}
+    .rg .masthead a:hover,.rg .masthead a:focus{color:#FFFFFF;border-left-color:#C8D4E2;}
+    .rg .masthead a:hover .wm-first,.rg .masthead a:focus .wm-first{color:#FFFFFF;}
+    @media (max-width:48.99rem){ .rg .masthead{padding-left:2.75rem;} }
+    .site-head .masthead{margin-bottom:0;}
+    .site-head{padding-bottom:.75rem;}
+    .rg .menu-btn{position:fixed;top:.75rem;left:.75rem;z-index:50;width:2.75rem;height:2.75rem;
+                  display:none;align-items:center;justify-content:center;margin:0;padding:0;
+                  background:rgba(15,42,68,.94);color:var(--paper);border:1px solid rgba(200,212,226,.5);
+                  border-radius:4px;cursor:pointer;box-shadow:0 2px 8px rgba(0,8,25,.25);}
+    .rg .menu-btn:hover{background:var(--navy-lt);}
+    .rg .menu-btn:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px;box-shadow:0 0 0 4px var(--navy-lt);}
+    .rg .menu-btn svg{display:block;width:1.375rem;height:1.375rem;}
+    .rg .menu{position:fixed;inset:0 auto 0 0;margin:0;width:min(19rem,85vw);height:100%;max-height:none;
+              overflow-y:auto;border:0;border-right:1px solid rgba(200,212,226,.25);
+              background:#000819;color:var(--paper);padding:.75rem 1.5rem 2rem;}
+    .rg .menu::backdrop{background:rgba(0,8,25,.55);}
+    .rg .menu{display:none;}
+    @supports selector(:popover-open){.rg .menu-btn{display:flex;}.rg .menu:popover-open{display:block;}}
+    .rg .menu :focus-visible{outline:2px solid #FFFFFF;outline-offset:3px;}
+    .rg .menu-close{display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;
+                    margin:0 0 1.25rem -.75rem;padding:0;background:transparent;color:var(--paper);
+                    border:1px solid rgba(200,212,226,.5);border-radius:4px;cursor:pointer;}
+    .rg .menu-close:hover{background:var(--navy);}
+    .rg .menu-close svg{display:block;width:1.25rem;height:1.25rem;}
+    .rg .menu ul{list-style:none;margin:0;padding:0;}
+    .rg .menu li{border-top:1px solid rgba(200,212,226,.2);}
+    .rg .menu li:last-child{border-bottom:1px solid rgba(200,212,226,.2);}
+    .rg .menu a{display:flex;align-items:center;min-height:2.75rem;padding:.6rem 0;color:var(--paper);
+                font-size:1rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;}
+    .rg .menu a:hover,.rg .menu a:focus{color:#FFFFFF;text-decoration:underline;text-underline-offset:4px;}
+    .rg .menu a[aria-current="page"]{box-shadow:inset 3px 0 0 #C8D4E2;padding-left:.85rem;}
+    .rg .menu a svg{display:block;height:28px;width:auto;max-width:33px;flex:none;}
+    .rg .menu a svg + span:not(.sr-only){margin-left:.6rem;}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+             clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+    .sec{padding:clamp(2.75rem,7vw,4rem) 0;}
+    .sec h1{font-size:clamp(1.8rem,5.2vw,2.3rem);line-height:1.2;
+            letter-spacing:-.015em;font-weight:700;margin:0 0 .9rem;text-wrap:balance;}
+    .sec h1::before{content:"";display:block;width:2.5rem;height:3px;
+                    background:var(--navy);margin-bottom:1.1rem;}
+    .post-head{border-bottom:1px solid var(--rule);padding-bottom:1.4rem;margin-bottom:2rem;}
+    .dek{font-size:1.125rem;color:var(--muted);margin:0 0 1.25rem;}
+    .byline{font-weight:600;margin:0 0 .2rem;}
+    .rg .dateline{font-size:.9375rem;color:var(--muted);margin:0 0 .2rem;}
+    .rg .dateline:last-child{margin-bottom:0;}
+    .sec h2{font-size:1.35rem;line-height:1.35;font-weight:700;color:var(--navy);
+            margin:2.25rem 0 .75rem;text-wrap:balance;}
+    .sec h3{font-size:1.125rem;line-height:1.4;font-weight:700;color:var(--navy);
+            margin:1.75rem 0 .5rem;}
+    .sec ul,.sec ol{margin:0 0 1.15rem;padding-left:1.3rem;}
+    .sec li{margin-bottom:.5rem;}
+    .sec li:last-child{margin-bottom:0;}
+    .rg blockquote{margin:0 0 1.15rem;padding-left:1.15rem;border-left:3px solid var(--rule);}
+    .rg figure{margin:0 0 1.5rem;}
+    .sec img{display:block;max-width:100%;height:auto;border-radius:4px;}
+    .rg figcaption{font-size:.9375rem;color:var(--muted);margin-top:.5rem;}
+    .rg code{font-family:Consolas,"SFMono-Regular",Menlo,monospace;font-size:.9em;}
+    .rg pre{overflow-x:auto;background:#EDF1F6;padding:1rem;border-radius:4px;margin:0 0 1.15rem;line-height:1.45;}
+    .site-footer{position:relative;color:#BCCBDA;font-size:.9375rem;
+               padding:clamp(2.5rem,7vw,3.5rem) 0 2rem;
+               background:radial-gradient(ellipse 60% 90% at 0 100%,rgba(27,74,115,.45) 0,rgba(27,74,115,0) 70%),
+                          #000819;
+               border-top:3px solid var(--navy-lt);}
+    .site-footer :focus-visible{outline-color:#FFFFFF;}
+    .foot-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem 2rem;
+              padding-bottom:1.75rem;border-bottom:1px solid rgba(200,212,226,.2);}
+    .rg .foot-mark{margin:0;}
+    .rg .foot-mark a{font-size:clamp(1.3rem,4.4vw,1.75rem);line-height:1.15;white-space:nowrap;
+               color:var(--paper);text-decoration:none;padding-left:.7rem;border-left:3px solid var(--navy-lt);}
+    .foot-mark .wm-first{font-weight:300;color:#C8D4E2;}
+    .foot-mark .wm-last{font-weight:700;}
+    .rg .foot-mark a:hover,.rg .foot-mark a:focus{color:#FFFFFF;border-left-color:#C8D4E2;}
+    .rg .foot-cta{margin:0;}
+    .rg a.btn{display:inline-block;font-size:1rem;font-weight:600;line-height:1.25;
+         padding:.85rem 1.5rem;border-radius:4px;text-decoration:none;
+         background:var(--paper);color:var(--navy);}
+    .rg a.btn:hover,.rg a.btn:focus{background:#FFFFFF;color:var(--navy);}
+    .foot-nav ul{list-style:none;margin:0;padding:1.5rem 0;display:flex;flex-wrap:wrap;align-items:center;
+                 gap:.5rem 1.75rem;}
+    .rg .foot-nav a{color:var(--paper);font-weight:600;font-size:.8125rem;letter-spacing:.14em;
+                 text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;min-height:2.75rem;}
+    .rg .foot-nav a:hover,.rg .foot-nav a:focus{color:#FFFFFF;text-decoration:underline;text-underline-offset:4px;}
+    .rg .foot-nav a[aria-current="page"]{color:#C8D4E2;}
+    .foot-nav img{display:block;width:auto;height:28px;}
+    .foot-nav .ico{display:block;height:28px;width:auto;max-width:33px;flex:none;}
+    .rg .foot-nav a .ico + span{margin-left:.5rem;}
+    .rg .copyright{margin:0;padding-top:1.25rem;border-top:1px solid rgba(200,212,226,.2);
+                 font-size:.8125rem;letter-spacing:.04em;color:#8E9DB0;}
+    @media (max-width:26rem){
+      .wrap{padding:0 1.15rem;}
+      body,.rg{font-size:17px;}
+    }
+
+    @media print{
+      .menu-btn,.menu,.site-head,.site-footer{display:none!important;}
+      body,.rg{background:#fff;color:#111;font-size:11pt;}
+      .wrap{max-width:none;padding:0;}
+      .sec{padding:0;}
+      a{overflow-wrap:anywhere;}
+    }
+    .rg blockquote.answer{font-style:italic;border-left-color:var(--navy-lt);}
+    .rg blockquote.answer p{margin:0;}
+</style>
+<script src="/js/menu.js" defer></script>
+</head>
+<body>
+<span id="new-tab-note" hidden>Opens in a new tab</span>
+<div class="rg">
+<button type="button" class="menu-btn" id="menu-button" popovertarget="site-menu" aria-label="Menu">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
+<nav class="menu" id="site-menu" popover aria-label="Site menu">
+  <button type="button" class="menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <ul>
+    <li><a href="/"><svg viewBox="2 3 20 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg><span class="sr-only">Home</span></a></li>
+    <li><a href="/#focus-engage">Focus &amp; Engage</a></li>
+    <li><a href="/#works">Works</a></li>
+    <li><a href="/#assessment">Assessment Offer</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/writing/"><svg viewBox="1.6 0.1 20.8 22.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9.5h14a2.5 2.5 0 0 1 2.5 2.5v7.5a2.5 2.5 0 0 1-2.5 2.5H5a2.5 2.5 0 0 1-2.5-2.5V12A2.5 2.5 0 0 1 5 9.5z"/><path d="M9 9.5v-3h6v3"/><path d="M12.5 6.5 21 1"/><path d="M21 1q.5 3.8-5.2 4.6"/><path d="M6.5 19.5 9.25 12 12 19.5M7.5 17H11"/><path d="M14 12h3.5M15.75 12v7.5M14 19.5h3.5"/></svg><span>Writing</span></a></li>
+  </ul>
+</nav>
+<header class="site-head">
+  <div class="wrap">
+    <p class="masthead"><a href="/"><span class="wm-first">Robert</span> <span class="wm-last">Guida</span></a></p>
+  </div>
+</header>
+<main class="sec">
+  <article class="wrap">
+    <header class="post-head">
+      <h1>Ardit Mana Had the Ideas Before He Had AI</h1>
+      <p class="byline">By Rob Guida- This is NOT an AI assisted article</p>
+      <p class="dateline"><time datetime="2026-11-29">November 29, 2026</time></p>
+    </header>
+
+    <p>For more than thirty years, when I&#x2019;ve had an idea for a piece of software, I&#x2019;ve been able to sit down and write enough code to see if the thing works. I can spend an evening on a lousy idea and the only person I have to answer to is myself. That&#x2019;s a freedom I&#x2019;ve taken for granted.</p>
+
+    <p><a href="https://www.linkedin.com/in/ACoAAHFAQdcBh_NFZbM82SA_SmUowzcf9wsIlFQ" target="_blank" rel="noopener" aria-describedby="new-tab-note">Ardit Mana</a> used to save ideas on his phone. He figures he had at least twenty saved. If one of those ideas involved building a website, it stayed there. Why? Because Ardit is not a coder.</p>
+
+    <p>But that was before AI. Today, it&#x2019;s a different story. Today, Hapmenu.com is live, and Ardit is getting customers. All thanks to AI, which Ardit says, gave him the freedom to get those ideas off the phone and onto the Web.</p>
+
+    <h2>What did you before AI?</h2>
+
+    <blockquote class="answer"><p>&#x201C;I have ideas all the time and I write them down on a notepad on my phone. The ones about software apps I want to develop, never went any further. It was frustrating.&#x201D;</p></blockquote>
+
+    <p>Ardit runs Ardit&#x2019;s Fresh Fish Shop, which he started earlier this year. He sells the seafood his father and crew catch each night. Phase two of the fish shop is adding a grill in the store, so customers can buy shrimp for dinner and have sea bream for lunch. But this is familiar territory to Ardit &#x2013; growing up in the house of a seasoned fisherman he knows the business. Having grown up in the town, Ardit knows the people who shop at his store, and running a caf&#xE9; runs in the blood of almost every Albanian. With his bachelor&#x2019;s degree in business it&#x2019;s an easy pay-day for his family business.</p>
+
+    <p>But what about all those other ideas? Ardit sees a need in the community, and he gets an idea on how to fill it. However, when it comes to a software apps, or a simple site, his ideas never made it past the notepad on his phone. Few things are more frustrating for an enterprising mind than seeing clear possibilities and being unable to act on them. </p>
+
+    <p>Ardit doesn&#x2019;t code, and he doesn&#x2019;t know any programmers. He is not a bank and the last time he checked there isn&#x2019;t a tree with leaves of money in his backyard. This makes hiring a programming team a stretch. Offering somebody a share of the profits sounds reasonable until you look at it from the programmer&#x2019;s side. All the work comes due before there&#x2019;s a penny of profit to share.</p>
+
+    <p>That is why so many great companies start off in garages. Or in Ardit&#x2019;s case, his family&#x2019;s fish store.</p>
+
+    <p>Ardit had no shortage of patience for learning things on his own, knowing one day he would use it. Enter, YouTube tutorials. Ardit spent lots of time learning anything he could that was software development related. Ardit didn&#x2019;t stop because software development was outside his wheelhouse. Ardit was going to learn and get inside <em>the</em> <em>house</em>.</p>
+
+    <h2>When you first tried AI, how did it make you feel?</h2>
+
+    <blockquote class="answer"><p>&#x201C;It made me excited when I saw how AI could help me bring my ideas to life.  Especially, if you know how to use it correctly.&#x201D;</p></blockquote>
+
+    <p>As soon as Ardit turned on to AI two years ago, he realized the potential. In the simplest implementation, he knew he could start working on his ideas and see how he could get them from the notepad on his phone to something he could see and click!</p>
+
+    <p>Freedom!</p>
+
+    <p>Not that Ardit yelled that like Mel Gibson did in the movie Braveheart, but he was thinking it loudly in his head. And, no, he did not do the face paint. </p>
+
+    <p>The roadblocks were coming down. Ardit was free to build software.</p>
+
+    <p>&#x201C;What can I do with my ideas?&#x201D; was a question he asked. He told his AI service what he was trying to accomplish and explained the parts he had only been able to mull over in his head, and next thing you know, he was seeing bits and pieces of his ideas come to life.</p>
+
+    <p>Ardit was excited!</p>
+
+    <p>Ardit is still excited. </p>
+
+    <h2>How did you build HapMenu?</h2>
+
+    <blockquote class="answer"><p>&#x201C;Using as many free services as possible that I could sign up for.&#x201D;</p></blockquote>
+
+    <p>Earlier on, Ardit learned how fast tokens can be eaten up, especially on free accounts. From the onset, he was exploring how to use AI and how to build features, and the one thing he learned is that free plans have few tokens that get eaten up quickly. The last thing he wanted to do is spend money on things that did not produce a sellable product &#x2013; Ardit is in the first year of launch his fresh fish shop. </p>
+
+    <p>After all that learning, Ardit was ready to tackle one of his bigger ideas, HapMenu.com. And how he would build the software would be no different than what he had been doing for some time, and that is free accounts.</p>
+
+    <p>But how could he create good quality code if many different AI services were building the same app. He leaned on the education he got from YouTube University from watching all those tutorials, and there were three foundational things he had to implement in order to make this work: 1. Create a GitHub repository; 2. Make sure before each session ended, create a hand-off note that the next AI account could read from and get it&#x2019;s bearings; and 3. Have one session evaluate the code of the previous session.</p>
+
+    <p>All the AI accounts were instructed to use the GitHub account he set up, to read from the hand-off note, and before starting the next bit of code, it evaluated the code in the repository. He was keeping the code honest. Improving it every time he started a session.</p>
+
+    <p>I have to say how impressed I was not only how resourceful Ardit is in resolving issues, but also how tenacious he is. Failure, which is his definition is not finishing what he started, was not an option. Regardless of how HapMenu was going to turn out, Ardit knew he was going to finish it come hell or high water. And that he did. HapMenu is live.</p>
+
+    <h2>So, how good is that code?</h2>
+
+    <blockquote class="answer"><p>&#x201C;I used to learn a lot from YouTube, and occasionally still do. However, I rather go to the source and ask AI myself and learn from it.&#x201D;</p></blockquote>
+
+    <p>AI also helped Ardit be a better creator. For instance, he wanted to make sure all the actions of anyone one was captured. That is right, a non-techy is thinking like about audits on his first gig. So, AI and he fleshed out the rules for creating audits. One thing that came up was to be able to roll-back to a previous audit record! That is right. Rather than just have audit logs, Ardit has it so that the end-user can select a time in history and revert the data back to that point. That means if a restaurant need to do a price change from a price they once had in the past, they can go into the audit log, select the version of data and click Go, and the data is reverted. That&#x2019;s a great solution.</p>
+
+    <p>Before going live, Ardit did invest in an outside code review, security tests, threat modeling and penetration testing. How he did this, with whom and the results are not going to be shared for obvious reasons, but it was the responsible thing Ardit did before putting that much faith in an AI developed site.</p>
+
+    <p>I reviewed the code and the UI and tested the interface myself, and I have to say I am very impressed. I would be impressed if a senior development team, UIX and backend, delivered this product. I am ten times as impressed knowing it came from a non-tech entrepreneur.</p>
+
+    <h2>What would you be doing today if there were no AI?</h2>
+
+    <blockquote class="answer"><p>&#x201C;Maybe drop shipping or something like that, which I have some skills currently.&#x201D;</p></blockquote>
+
+    <p>Maybe dropshipping, Ardit figures. He already knows something about that business. He also has the fish shop to run and the caf&#xE9; he wants to add. He had real choices before AI came along. They tended to be in fields where he already knew enough to get his foot in the door. Now he can give a software idea a fair hearing, too.</p>
+
+    <p>That freedom helps explain what he means when he says, &#x201C;With the help of AI, now I can do whatever I want.&#x201D; He&#x2019;s quite willing to point out that soon HapMenu will have requested changes or additions, and that he is equipped to handle it.</p>
+
+    <h2>Are you ready to start selling it?</h2>
+
+    <blockquote class="answer"><p>Ardit said he was using AI to identify businesses that might use HapMenu. As for whether he&#x2019;d follow up, &#x201C;I will contact them for sure.&#x201D;</p></blockquote>
+
+    <p>Ardit built a pipeline that was designed and built by AI. The pipeline will find businesses that would benefit from using HapMenu, and then put the restaurants into a spreadsheet that he can pick up the phone, dial a number from the spreadsheet, and use his actual voice to speak to someone and convince them there restaurant cannot open unless they are using HapMenu.</p>
+
+    <h2>What does Ardit&#x2019;s story add to the debate about AI?</h2>
+
+    <p>I understand why people in my line of work worry about AI. If a client who used to pay you to build software starts doing it in-house, you know you will be one contract less in the not-so-distant future. I think about that, too. But for HapMenu, there was no contract for any of us to win or lose. Before AI, that project was going to sit on his phone. Think about how many people must have an idea like that, in all sorts of fields, and how seldom we ever hear from them.</p>
+
+    <p>And I believe that is where the industry is headed. It is not dying. It is growing. There is a slew of Ardit&#x2019;s out there with ideas burning a hole in their notepad phone apps. And they are going to need people to help get things done. There are so many facets to running a software app, especially if it continues to grow. That is the nature of industry &#x2013; it booms, it busts, it creates dust, and that dust spreads out wider than ground zero, and new businesses emerge when the dust settles. Right now we are on the dusty phase of the AI revolution.</p>
+
+    <p>I believe people like Ardit are going to emerge from the dust. His business will hopefully grow. And what grows requires attention. He will realize that if he doesn&#x2019;t want to work 60 to 80 hour weeks, he is going to have to hire someone to take some of the load.</p>
+
+    <p>Myself, I have a partner, and we have a slew of products we want to release. I cannot do it alone, not unless I want my wife to divorce me, which I don&#x2019;t. I don&#x2019;t want to sit in front of a computer all day, as I do now. Realize that programmers are still needed, if not for the simple reason that the people with minds racing with ideas need a break and need the support of people who can make those ideas profitable pieces of software.</p>
+
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-mark"><a href="/"><span class="wm-first">Robert</span> <span class="wm-last">Guida</span></a></p>
+      <p class="foot-cta"><a class="btn" href="/book" target="_blank" rel="noopener" aria-describedby="new-tab-note">Let's talk &#x2014; 20 minutes</a></p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <ul>
+        <li><a href="/" aria-label="Home"><svg class="ico" viewBox="2 3 20 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg></a></li>
+        <li><a href="/writing/"><svg class="ico" viewBox="1.6 0.1 20.8 22.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9.5h14a2.5 2.5 0 0 1 2.5 2.5v7.5a2.5 2.5 0 0 1-2.5 2.5H5a2.5 2.5 0 0 1-2.5-2.5V12A2.5 2.5 0 0 1 5 9.5z"/><path d="M9 9.5v-3h6v3"/><path d="M12.5 6.5 21 1"/><path d="M21 1q.5 3.8-5.2 4.6"/><path d="M6.5 19.5 9.25 12 12 19.5M7.5 17H11"/><path d="M14 12h3.5M15.75 12v7.5M14 19.5h3.5"/></svg><span>Writing</span></a></li>
+        <li><a href="/privacy.html"><svg class="ico" viewBox="2 3 20 17" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.6 10C7 6.3 7.6 3.6 9.6 3.1Q12 4.1 14.4 3.1C16.4 3.6 17 6.3 17.4 10z"/><path d="M2 11Q12 8.4 22 11Q12 12.6 2 11z"/><path d="M2.5 13.5h8v2Q10.5 20 7 20H5.6Q3 20 2.5 16.3z"/><path d="M21.5 13.5h-8v2Q13.5 20 17 20h1.4Q21 20 21.5 16.3z"/><path d="M10.4 13.5h3.2v1.1h-3.2z"/></svg><span>Privacy</span></a></li>
+        <li><a class="social" href="https://www.linkedin.com/in/rob-guida-63843582/" target="_blank" rel="noopener" aria-label="LinkedIn" aria-describedby="new-tab-note"><img src="/img/linkedin-in-bug.png" width="33" height="28" alt=""></a></li>
+      </ul>
+    </nav>
+    <p class="copyright">&#xA9; 2026 Robert Guida. All rights reserved.</p>
+  </div>
+</footer>
+</div>
+</body>
+</html>
