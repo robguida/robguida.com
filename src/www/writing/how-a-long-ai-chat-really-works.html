@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Long AI Chat Really Works, and Where PocoToko Fits &#x2014; Robert Guida</title>
+<meta name="description" content="This is a reminder. PocoToko is out, and anyone can use it. It is a free, open-source kit for Claude Code, Anthropic's AI coding tool. No strings attached.">
+<link rel="canonical" href="https://robguida.com/writing/how-a-long-ai-chat-really-works.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://robguida.com/writing/how-a-long-ai-chat-really-works.html">
+<meta property="og:title" content="How a Long AI Chat Really Works, and Where PocoToko Fits">
+<meta property="og:description" content="This is a reminder. PocoToko is out, and anyone can use it. It is a free, open-source kit for Claude Code, Anthropic's AI coding tool. No strings attached.">
+<meta property="og:image" content="https://robguida.com/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Robert Guida, smiling, in a grey jacket and light-blue open-collar shirt, against a dark blue background.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+    :root{
+      --paper:#F7F8FA;
+      --ink:#1A1F26;
+      --navy:#0F2A44;
+      --navy-lt:#1B4A73;
+      --rule:#DCE1E8;
+      --muted:#4A5462;
+    }
+    body,.rg{
+      background:var(--paper);
+      color:var(--ink);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,
+                  "Helvetica Neue",Helvetica,Arial,sans-serif;
+      font-size:18px;
+      line-height:1.6;
+      text-align:left;
+    }
+    body{margin:0;-webkit-text-size-adjust:100%;}
+    .rg,.rg *{box-sizing:border-box;}
+    .rg{overflow-wrap:break-word;}
+    .rg p{margin:0 0 1.15rem;}
+    .rg a{color:var(--navy);text-decoration:underline;text-underline-offset:2px;}
+    .rg a:hover,.rg a:focus{color:var(--navy-lt);}
+    .rg :focus-visible{outline:2px solid var(--navy-lt);outline-offset:3px;}
+    .wrap{max-width:44rem;margin:0 auto;padding:0 1.5rem;}
+    .site-head{position:relative;overflow:hidden;color:var(--paper);
+               padding:.75rem 0 clamp(2.5rem,7vw,4rem);
+               background:radial-gradient(ellipse 70% 90% at 100% 0,rgba(27,74,115,.55) 0,rgba(27,74,115,0) 70%),
+                          radial-gradient(ellipse 60% 70% at 0 100%,rgba(15,42,68,.7) 0,rgba(15,42,68,0) 70%),
+                          #000819;
+               border-bottom:1px solid rgba(200,212,226,.18);}
+    .site-head::before{content:"";position:absolute;inset:0;pointer-events:none;
+               background:linear-gradient(rgba(200,212,226,.06) 1px,transparent 1px) 0 0 / 2rem 2rem,
+                          linear-gradient(90deg,rgba(200,212,226,.06) 1px,transparent 1px) 0 0 / 2rem 2rem;
+               -webkit-mask-image:linear-gradient(200deg,#000 0,rgba(0,0,0,.5) 35%,transparent 75%);
+                       mask-image:linear-gradient(200deg,#000 0,rgba(0,0,0,.5) 35%,transparent 75%);}
+    .site-head .wrap{position:relative;}
+    .site-head :focus-visible{outline-color:#FFFFFF;}
+    .rg .masthead{display:flex;align-items:center;gap:1rem;min-height:2.75rem;
+              margin:0 0 clamp(2.25rem,7vw,3.75rem);}
+    .masthead::after{content:"";flex:1;height:1px;background:rgba(200,212,226,.25);}
+    .rg .masthead a{font-size:clamp(1.3rem,4.4vw,1.75rem);line-height:1.15;letter-spacing:.005em;
+               white-space:nowrap;color:var(--paper);text-decoration:none;
+               padding-left:.7rem;border-left:3px solid var(--navy-lt);}
+    .masthead .wm-first{font-weight:300;color:#C8D4E2;}
+    .masthead .wm-last{font-weight:700;}
+    .rg .masthead a:hover,.rg .masthead a:focus{color:#FFFFFF;border-left-color:#C8D4E2;}
+    .rg .masthead a:hover .wm-first,.rg .masthead a:focus .wm-first{color:#FFFFFF;}
+    @media (max-width:48.99rem){ .rg .masthead{padding-left:2.75rem;} }
+    .site-head .masthead{margin-bottom:0;}
+    .site-head{padding-bottom:.75rem;}
+    .rg .menu-btn{position:fixed;top:.75rem;left:.75rem;z-index:50;width:2.75rem;height:2.75rem;
+                  display:none;align-items:center;justify-content:center;margin:0;padding:0;
+                  background:rgba(15,42,68,.94);color:var(--paper);border:1px solid rgba(200,212,226,.5);
+                  border-radius:4px;cursor:pointer;box-shadow:0 2px 8px rgba(0,8,25,.25);}
+    .rg .menu-btn:hover{background:var(--navy-lt);}
+    .rg .menu-btn:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px;box-shadow:0 0 0 4px var(--navy-lt);}
+    .rg .menu-btn svg{display:block;width:1.375rem;height:1.375rem;}
+    .rg .menu{position:fixed;inset:0 auto 0 0;margin:0;width:min(19rem,85vw);height:100%;max-height:none;
+              overflow-y:auto;border:0;border-right:1px solid rgba(200,212,226,.25);
+              background:#000819;color:var(--paper);padding:.75rem 1.5rem 2rem;}
+    .rg .menu::backdrop{background:rgba(0,8,25,.55);}
+    .rg .menu{display:none;}
+    @supports selector(:popover-open){.rg .menu-btn{display:flex;}.rg .menu:popover-open{display:block;}}
+    .rg .menu :focus-visible{outline:2px solid #FFFFFF;outline-offset:3px;}
+    .rg .menu-close{display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;
+                    margin:0 0 1.25rem -.75rem;padding:0;background:transparent;color:var(--paper);
+                    border:1px solid rgba(200,212,226,.5);border-radius:4px;cursor:pointer;}
+    .rg .menu-close:hover{background:var(--navy);}
+    .rg .menu-close svg{display:block;width:1.25rem;height:1.25rem;}
+    .rg .menu ul{list-style:none;margin:0;padding:0;}
+    .rg .menu li{border-top:1px solid rgba(200,212,226,.2);}
+    .rg .menu li:last-child{border-bottom:1px solid rgba(200,212,226,.2);}
+    .rg .menu a{display:flex;align-items:center;min-height:2.75rem;padding:.6rem 0;color:var(--paper);
+                font-size:1rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;}
+    .rg .menu a:hover,.rg .menu a:focus{color:#FFFFFF;text-decoration:underline;text-underline-offset:4px;}
+    .rg .menu a[aria-current="page"]{box-shadow:inset 3px 0 0 #C8D4E2;padding-left:.85rem;}
+    .rg .menu a svg{display:block;height:28px;width:auto;max-width:33px;flex:none;}
+    .rg .menu a svg + span:not(.sr-only){margin-left:.6rem;}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+             clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+    .sec{padding:clamp(2.75rem,7vw,4rem) 0;}
+    .sec h1{font-size:clamp(1.8rem,5.2vw,2.3rem);line-height:1.2;
+            letter-spacing:-.015em;font-weight:700;margin:0 0 .9rem;text-wrap:balance;}
+    .sec h1::before{content:"";display:block;width:2.5rem;height:3px;
+                    background:var(--navy);margin-bottom:1.1rem;}
+    .post-head{border-bottom:1px solid var(--rule);padding-bottom:1.4rem;margin-bottom:2rem;}
+    .dek{font-size:1.125rem;color:var(--muted);margin:0 0 1.25rem;}
+    .byline{font-weight:600;margin:0 0 .2rem;}
+    .rg .dateline{font-size:.9375rem;color:var(--muted);margin:0 0 .2rem;}
+    .rg .dateline:last-child{margin-bottom:0;}
+    .sec h2{font-size:1.35rem;line-height:1.35;font-weight:700;color:var(--navy);
+            margin:2.25rem 0 .75rem;text-wrap:balance;}
+    .sec h3{font-size:1.125rem;line-height:1.4;font-weight:700;color:var(--navy);
+            margin:1.75rem 0 .5rem;}
+    .sec ul,.sec ol{margin:0 0 1.15rem;padding-left:1.3rem;}
+    .sec li{margin-bottom:.5rem;}
+    .sec li:last-child{margin-bottom:0;}
+    .rg blockquote{margin:0 0 1.15rem;padding-left:1.15rem;border-left:3px solid var(--rule);}
+    .rg figure{margin:0 0 1.5rem;}
+    .sec img{display:block;max-width:100%;height:auto;border-radius:4px;}
+    .rg figcaption{font-size:.9375rem;color:var(--muted);margin-top:.5rem;}
+    .rg code{font-family:Consolas,"SFMono-Regular",Menlo,monospace;font-size:.9em;}
+    .rg pre{overflow-x:auto;background:#EDF1F6;padding:1rem;border-radius:4px;margin:0 0 1.15rem;line-height:1.45;}
+    .codebox{background:#EDF1F6;border-radius:4px;margin:0 0 1.15rem;}
+    .rg .codebox pre{margin:0;border-radius:0 0 4px 4px;padding-top:.5rem;}
+    .codebar{display:flex;justify-content:flex-end;padding:.4rem .6rem 0;}
+    .copybtn{font:inherit;font-size:.9375rem;font-weight:600;line-height:1.2;color:var(--navy);
+             background:var(--paper);border:1px solid var(--navy);border-radius:4px;
+             padding:.45rem .9rem;min-height:2.25rem;min-width:5rem;cursor:pointer;}
+    .copybtn:hover{background:#FFFFFF;}
+    .site-footer{position:relative;color:#BCCBDA;font-size:.9375rem;
+               padding:clamp(2.5rem,7vw,3.5rem) 0 2rem;
+               background:radial-gradient(ellipse 60% 90% at 0 100%,rgba(27,74,115,.45) 0,rgba(27,74,115,0) 70%),
+                          #000819;
+               border-top:3px solid var(--navy-lt);}
+    .site-footer :focus-visible{outline-color:#FFFFFF;}
+    .foot-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem 2rem;
+              padding-bottom:1.75rem;border-bottom:1px solid rgba(200,212,226,.2);}
+    .rg .foot-mark{margin:0;}
+    .rg .foot-mark a{font-size:clamp(1.3rem,4.4vw,1.75rem);line-height:1.15;white-space:nowrap;
+               color:var(--paper);text-decoration:none;padding-left:.7rem;border-left:3px solid var(--navy-lt);}
+    .foot-mark .wm-first{font-weight:300;color:#C8D4E2;}
+    .foot-mark .wm-last{font-weight:700;}
+    .rg .foot-mark a:hover,.rg .foot-mark a:focus{color:#FFFFFF;border-left-color:#C8D4E2;}
+    .rg .foot-cta{margin:0;}
+    .rg a.btn{display:inline-block;font-size:1rem;font-weight:600;line-height:1.25;
+         padding:.85rem 1.5rem;border-radius:4px;text-decoration:none;
+         background:var(--paper);color:var(--navy);}
+    .rg a.btn:hover,.rg a.btn:focus{background:#FFFFFF;color:var(--navy);}
+    .foot-nav ul{list-style:none;margin:0;padding:1.5rem 0;display:flex;flex-wrap:wrap;align-items:center;
+                 gap:.5rem 1.75rem;}
+    .rg .foot-nav a{color:var(--paper);font-weight:600;font-size:.8125rem;letter-spacing:.14em;
+                 text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;min-height:2.75rem;}
+    .rg .foot-nav a:hover,.rg .foot-nav a:focus{color:#FFFFFF;text-decoration:underline;text-underline-offset:4px;}
+    .rg .foot-nav a[aria-current="page"]{color:#C8D4E2;}
+    .foot-nav img{display:block;width:auto;height:28px;}
+    .foot-nav .ico{display:block;height:28px;width:auto;max-width:33px;flex:none;}
+    .rg .foot-nav a .ico + span{margin-left:.5rem;}
+    .rg .copyright{margin:0;padding-top:1.25rem;border-top:1px solid rgba(200,212,226,.2);
+                 font-size:.8125rem;letter-spacing:.04em;color:#8E9DB0;}
+    @media (max-width:26rem){
+      .wrap{padding:0 1.15rem;}
+      body,.rg{font-size:17px;}
+    }
+    @media print{
+      .menu-btn,.menu,.site-head,.site-footer{display:none!important;}
+      body,.rg{background:#fff;color:#111;font-size:11pt;}
+      .wrap{max-width:none;padding:0;}
+      .sec{padding:0;}
+      a{overflow-wrap:anywhere;}
+      .rg pre{white-space:pre-wrap;overflow-x:visible;}
+      .codebar{display:none;}
+    }
+</style>
+<script src="/js/menu.js" defer></script>
+</head>
+<body>
+<span id="new-tab-note" hidden>Opens in a new tab</span>
+<div class="rg">
+<button type="button" class="menu-btn" id="menu-button" popovertarget="site-menu" aria-label="Menu">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
+<nav class="menu" id="site-menu" popover aria-label="Site menu">
+  <button type="button" class="menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <ul>
+    <li><a href="/"><svg viewBox="2 3 20 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg><span class="sr-only">Home</span></a></li>
+    <li><a href="/#focus-engage">Focus &amp; Engage</a></li>
+    <li><a href="/#works">Works</a></li>
+    <li><a href="/#assessment">Assessment Offer</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/writing/"><svg viewBox="1.6 0.1 20.8 22.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9.5h14a2.5 2.5 0 0 1 2.5 2.5v7.5a2.5 2.5 0 0 1-2.5 2.5H5a2.5 2.5 0 0 1-2.5-2.5V12A2.5 2.5 0 0 1 5 9.5z"/><path d="M9 9.5v-3h6v3"/><path d="M12.5 6.5 21 1"/><path d="M21 1q.5 3.8-5.2 4.6"/><path d="M6.5 19.5 9.25 12 12 19.5M7.5 17H11"/><path d="M14 12h3.5M15.75 12v7.5M14 19.5h3.5"/></svg><span>Writing</span></a></li>
+  </ul>
+</nav>
+<header class="site-head">
+  <div class="wrap">
+    <p class="masthead"><a href="/"><span class="wm-first">Robert</span> <span class="wm-last">Guida</span></a></p>
+  </div>
+</header>
+<main class="sec">
+  <article class="wrap">
+    <header class="post-head">
+      <h1>How a Long AI Chat Really Works, and Where PocoToko Fits</h1>
+      <p class="byline">Robert Guida, Fractional CTO &amp; Solutions Architect</p>
+      <p class="dateline"><time datetime="2026-12-09">December 9, 2026</time></p>
+    </header>
+
+<p>This is a reminder. PocoToko is out, and anyone can use it. It is a free, open-source kit for Claude Code, Anthropic's AI coding tool. No strings attached.</p>
+<p>This is not a feature list. It explains what happens underneath. Once you see how a chat works, it is easier to see what each part of the kit is for.</p>
+<h2>Every prompt sends the whole chat again</h2>
+<p>A prompt is the message you type. A token is a small piece of text, about a word or part of a word. AI tools measure text in tokens.</p>
+<p>Here is the part most people miss. The AI does not remember your chat between messages. Each time you send a prompt, the tool sends the whole chat so far. Your first message, every answer, every file it read, and then your new line at the end.</p>
+<p>So message forty is not the same size as message four. Each new turn carries everything before it. The chat gets heavier as it grows.</p>
+<h2>The cache, and why it matters</h2>
+<p>A cache is a stored copy of work already done. When the start of your chat is exactly the same as last time, the provider can recognise it and reuse that work. It does not have to read it all from scratch.</p>
+<p>The key word is "exactly." The cache only works when the beginning matches. Change something near the start, and the AI reads the whole chat fresh.</p>
+<h2>What makes the AI start over</h2>
+<p>The prompt cache guide that ships with PocoToko lists what rebuilds the cache in Claude Code. The common ones:</p>
+<ul>
+<li>Switching models in the middle of a chat. Each model has its own cache.</li>
+<li>Changing the effort setting (on most models) or the thinking setting.</li>
+<li>Adding or removing a tool server (an MCP server) that loads at the start.</li>
+<li>Running <code>/compact</code>, which squeezes the chat into a summary. That rebuilds it by design.</li>
+<li>Upgrading Claude Code.</li>
+<li>Stepping away too long. The cache does not last forever. It lasts five minutes on some setups and an hour on others.</li>
+</ul>
+<p>None of these are mistakes. Sometimes you need a stronger model or a fresh summary. It just helps to know that each one means a full re-read.</p>
+<h2>Where each part of PocoToko fits</h2>
+<p>PocoToko comes as two plugins. A plugin is an add-on you install inside Claude Code. The core plugin holds most of it. Search is separate and optional.</p>
+<p><strong>The chat-length meter.</strong> Once you switch it on, it shows how big the current chat is, at the bottom of the screen. When the chat is getting long, it gives one plain warning. Later, a firmer one. It is a warning, not a gate. It never blocks a prompt. Every prompt carries the whole chat, so it helps to see how big that chat has become.</p>
+<p><strong>The hand-off note.</strong> When a chat is long, you run <code>/pocotoko:handoff</code>. It writes a short note: the work in progress, the next step, the key files and any open decision. You start a new chat and give it the note. The new chat begins with that short note instead of the whole old chat, and you keep the thread. The note never holds secrets, keys or passwords.</p>
+<pre><code>/pocotoko:handoff</code></pre>
+<p><strong>Model and effort rules for helper calls.</strong> A helper call is a side task the AI hands off to a helper (a subagent). Each helper can name its own model and effort level. The kit includes rules for sizing a task first, then choosing. This ties to the cache. Switching the main chat's model rebuilds its cache, so the guide suggests sending that work to a helper instead. The rules are guidance the AI reads. They set no model of their own.</p>
+<p>The prompt cache guide also states that the core plugin's own parts (its hooks and skills: small scripts and instruction files it adds) never force the cache to rebuild.</p>
+<p><strong>Two plain guides.</strong> One explains the cache and what rebuilds it. The other lists optional habits for keeping a chat lean and tidy. Anyone can read them.</p>
+<p><strong>Optional local search.</strong> This is the separate plugin. It is off until you turn it on for a project folder. It is a keyword search over your project's notes and docs. It answers with pointers (file, heading, line), not the text itself. The AI then opens the file itself, with its normal reader. Please read the README's "Before you turn search on" section first. The index the search builds is an unencrypted copy of your file text. Search results also go to the model provider as part of the chat.</p>
+<h2>Being careful is reasonable</h2>
+<p>In today's age, we all need to be cautious about what we install. So here is what you can check for yourself.</p>
+<ul>
+<li>It is open source under the MIT license. You can read every line before you install it.</li>
+<li>It has no dependencies beyond the tools built into Node.js (a free program that runs JavaScript). No extra packages.</li>
+<li>Its automated tests and checks have run on Windows, macOS and Linux.</li>
+<li>The meter and the search make no network calls of their own.</li>
+<li>It is an independent community project, not made, endorsed or supported by Anthropic.</li>
+<li>Uninstall is three plugin commands, plus removing the meter line if you added it. The README says exactly what is removed and what stays.</li>
+</ul>
+<p>The README also lists what is not yet proven. I would rather you see that list up front than be surprised later.</p>
+<p>I built PocoToko with my AI Agent Team, and I use it on my own work.</p>
+<h2>Two ways in</h2>
+<p><strong>Install it.</strong> You need Node.js 22 or later and a recent Claude Code (the README lists the minimum version). Then run one command in a terminal (the text window where you type commands):</p>
+<pre><code>claude plugin install pocotoko --marketplace robguida/pocotoko
+</code></pre>
+<p>To show the meter, run <code>/pocotoko:meter-statusline</code>.</p>
+<pre><code>/pocotoko:meter-statusline</code></pre>
+<p><strong>A snag I hit myself.</strong> I use Claude Code inside VS Code, the code editor, through its extension, on Windows. I typed <code>/plugin marketplace add robguida/pocotoko</code> in the VS Code chat panel. It answered: "/plugin isn't available in this environment." Then I tried a terminal. In PowerShell (the Windows terminal), a command starting with <code>claude</code> was "not recognized". With only the VS Code extension, the <code>claude</code> program is not on your PATH (the list of folders your computer looks in when you type a program's name). My computer also found an old Node.js first, version 20, and PocoToko needs 22 or newer.</p>
+<p>Three things fixed it:</p>
+<ol>
+<li>I updated Node.js.</li>
+<li>I ran these two lines in a PowerShell terminal. They use the <code>claude.exe</code> that comes inside the extension's own folder. Swap in your own values: <code>&lt;you&gt;</code> is your Windows user name, and <code>&lt;version&gt;</code> is the number in the extension folder's name on your computer. The first line tells Claude Code where the kit lives. The second installs it.<pre><code>&amp; "C:\Users\&lt;you&gt;\.vscode\extensions\anthropic.claude-code-&lt;version&gt;-win32-x64\resources\native-binary\claude.exe" plugin marketplace add robguida/pocotoko
+&amp; "C:\Users\&lt;you&gt;\.vscode\extensions\anthropic.claude-code-&lt;version&gt;-win32-x64\resources\native-binary\claude.exe" plugin install pocotoko@pocotoko
+</code></pre></li>
+<li>I fully quit VS Code (every window) and opened it again.</li>
+</ol>
+<p>After that it worked. The PocoToko commands showed up in the chat, the chat-length warning appeared, and a hand-off note was written. I have only tried this on one Windows computer.</p>
+<p><strong>Or just follow along.</strong> I will keep writing here about how I use it in my own work.</p>
+<p>Whichever you are comfortable with is fine. If you want to look first, <a href="/go/long-ai-chat-1" target="_blank" rel="nofollow noopener" aria-describedby="new-tab-note">read the code on GitHub</a>. No strings attached.</p>
+
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-mark"><a href="/"><span class="wm-first">Robert</span> <span class="wm-last">Guida</span></a></p>
+      <p class="foot-cta"><a class="btn" href="/book" target="_blank" rel="noopener" aria-describedby="new-tab-note">Let's talk &#x2014; 20 minutes</a></p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <ul>
+        <li><a href="/" aria-label="Home"><svg class="ico" viewBox="2 3 20 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg></a></li>
+        <li><a href="/writing/"><svg class="ico" viewBox="1.6 0.1 20.8 22.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9.5h14a2.5 2.5 0 0 1 2.5 2.5v7.5a2.5 2.5 0 0 1-2.5 2.5H5a2.5 2.5 0 0 1-2.5-2.5V12A2.5 2.5 0 0 1 5 9.5z"/><path d="M9 9.5v-3h6v3"/><path d="M12.5 6.5 21 1"/><path d="M21 1q.5 3.8-5.2 4.6"/><path d="M6.5 19.5 9.25 12 12 19.5M7.5 17H11"/><path d="M14 12h3.5M15.75 12v7.5M14 19.5h3.5"/></svg><span>Writing</span></a></li>
+        <li><a href="/privacy.html"><svg class="ico" viewBox="2 3 20 17" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.6 10C7 6.3 7.6 3.6 9.6 3.1Q12 4.1 14.4 3.1C16.4 3.6 17 6.3 17.4 10z"/><path d="M2 11Q12 8.4 22 11Q12 12.6 2 11z"/><path d="M2.5 13.5h8v2Q10.5 20 7 20H5.6Q3 20 2.5 16.3z"/><path d="M21.5 13.5h-8v2Q13.5 20 17 20h1.4Q21 20 21.5 16.3z"/><path d="M10.4 13.5h3.2v1.1h-3.2z"/></svg><span>Privacy</span></a></li>
+        <li><a class="social" href="https://www.linkedin.com/in/rob-guida-63843582/" target="_blank" rel="noopener" aria-label="LinkedIn" aria-describedby="new-tab-note"><img src="/img/linkedin-in-bug.png" width="33" height="28" alt=""></a></li>
+      </ul>
+    </nav>
+    <p class="copyright">&#xA9; 2026 Robert Guida. All rights reserved.</p>
+  </div>
+</footer>
+</div>
+</body>
+</html>
