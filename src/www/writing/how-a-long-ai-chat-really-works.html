@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How a Long AI Chat Really Works, and Where PocoToko Fits &#x2014; Robert Guida</title>
-<meta name="description" content="This is a reminder. PocoToko is out, and anyone can use it. It is a free, open-source kit for Claude Code, Anthropic's AI coding tool. No strings attached.">
+<title>Why a Five-Word AI Prompt Can Consume Thousands of Tokens &#x2014; Robert Guida</title>
+<meta name="description" content="A short follow-up can carry a long history. Learn how prompt caching works and how PocoToko helps you decide when to start a new chat.">
 <link rel="canonical" href="https://robguida.com/writing/how-a-long-ai-chat-really-works.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://robguida.com/writing/how-a-long-ai-chat-really-works.html">
-<meta property="og:title" content="How a Long AI Chat Really Works, and Where PocoToko Fits">
-<meta property="og:description" content="This is a reminder. PocoToko is out, and anyone can use it. It is a free, open-source kit for Claude Code, Anthropic's AI coding tool. No strings attached.">
+<meta property="og:title" content="Why a Five-Word AI Prompt Can Consume Thousands of Tokens">
+<meta property="og:description" content="A short follow-up can carry a long history. Learn how prompt caching works and how PocoToko helps you decide when to start a new chat.">
 <meta property="og:image" content="https://robguida.com/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -201,75 +201,79 @@
 <main class="sec">
   <article class="wrap">
     <header class="post-head">
-      <h1>How a Long AI Chat Really Works, and Where PocoToko Fits</h1>
+      <h1>Why a Five-Word AI Prompt Can Consume Thousands of Tokens</h1>
       <p class="byline">Robert Guida, Fractional CTO &amp; Solutions Architect</p>
       <p class="dateline"><time datetime="2026-12-09">December 9, 2026</time></p>
     </header>
 
-<p>This is a reminder. PocoToko is out, and anyone can use it. It is a free, open-source kit for Claude Code, Anthropic's AI coding tool. No strings attached.</p>
-<p>This is not a feature list. It explains what happens underneath. Once you understand how a chat works, the purpose of each component becomes clear.</p>
-<h2>Every prompt sends the whole chat again</h2>
-<p>A prompt is the message you type. A token is a small piece of text, about a word or part of a word. AI tools measure text in tokens.</p>
-<p>Here is the part most people miss. The AI does not remember your chat between messages. Each time you submit a prompt, the AI tool typically sends the conversation history, beginning with your first prompt and ending with your latest submission.</p>
-<p>So message forty is not the same size as message four. Each new turn carries everything before it. The chat gets heavier as it grows.</p>
-<h2>The cache, and why it matters</h2>
-<p>A cache is a stored copy of work already done. When the start of your chat is exactly the same as last time, the provider can recognise it and reuse that work. It does not have to read it all from scratch.</p>
-<p>The key word is "exactly." The cache only works when the beginning matches. Change something near the start, and the AI reads the whole chat fresh.</p>
-<h2>What makes the AI start over</h2>
-<p>The prompt cache guide that ships with PocoToko lists what rebuilds the cache in Claude Code. The common ones:</p>
+<p>Suppose I ask Claude Code to review a database migration. Claude examines the proposed changes and points out that I could lose customer records if two accounts share the same email address. Now I want to dig in a bit more.</p>
+<h2>What happens next?</h2>
+<p>Claude's response gives me the context I need to ask my next question. I type just five words.</p>
+<p><strong>&ldquo;Which records could we lose?&rdquo;</strong></p>
+<p>Claude needs context, too. To answer me, it needs to know which tables we're changing, how the migration matches accounts and why duplicate email addresses matter. By the time Claude Code includes those details, my five-word prompt may be part of a request that contains thousands of tokens.</p>
+<p>I wanted to know how much of that information Claude really needed and how much work it could reuse. That led me to build <a href="https://github.com/robguida/pocotoko" target="_blank" rel="noopener" aria-describedby="new-tab-note">PocoToko</a>. It is a free, open-source kit for Claude Code, Anthropic's AI coding tool. No strings attached.</p>
+<h2>Why your AI conversation keeps growing</h2>
+<p>A prompt is the message you submit. A token is a small unit of text that an AI model processes. A single token might represent a word, part of a word or a punctuation mark.</p>
+<p>Each time you send a prompt, the application assembles the context the model needs to respond. That context may include everything from your first question through the one you just submitted. Earlier answers, project instructions, file contents and tool results can all contribute.</p>
+<p>The model's <strong>context window</strong> limits how many tokens it can handle simultaneously. As a chat grows, the application may summarize earlier exchanges or omit older details. Even so, your fortieth message can be as short as your fourth and still require much more context.</p>
+<h2>What prompt caching saves</h2>
+<p>Imagine you have already reviewed a fifty-page document. I add one paragraph at the end and ask you to review the revision. Knowing the first fifty pages are identical, you can review just the new paragraph.</p>
+<p>Prompt caching works much the same way. When the beginning of a new request exactly matches material the provider has already processed and cached, the provider can reuse some of that work. That can shorten the wait and reduce processing costs.</p>
+<p>Those earlier pages still count toward the context limit. Caching makes repeated material cheaper to process. It doesn't give the model a larger context window.</p>
+<h2>What can invalidate the prompt cache?</h2>
+<p>If I change page three, you can still trust the first two pages. Similarly, an early change can shorten the portion of a request that the provider can reuse. A cache miss alone doesn't erase the conversation.</p>
+<p>PocoToko's prompt caching guide covers several changes that can affect reuse.</p>
 <ul>
-<li>Switching models in the middle of a chat. Each model has its own cache.</li>
-<li>Changing the effort setting (on most models) or the thinking setting.</li>
-<li>Adding or removing a tool server (an MCP server) that loads at the start.</li>
-<li>Running <code>/compact</code>, which squeezes the chat into a summary. That rebuilds it by design.</li>
-<li>Upgrading Claude Code.</li>
-<li>Stepping away too long. The cache does not last forever. It lasts five minutes on some setups and an hour on others.</li>
+<li>Switching models can make previously cached work unavailable.</li>
+<li>Depending on the model, changing the thinking or effort setting can affect which results remain reusable.</li>
+<li>Adding or removing a tool server can change the tool definitions that Claude receives first.</li>
+<li>Running <code>/compact</code> replaces earlier conversation details with a summary, changing what the next request contains.</li>
+<li>A Claude Code upgrade can change the instructions or tool definitions that accompany each request.</li>
+<li>During a long pause, cached entries can expire.</li>
 </ul>
-<p>None of these are mistakes. Sometimes you need a stronger model or a fresh summary. It just helps to know that each one means a full re-read.</p>
-<h2>Where each part of PocoToko fits</h2>
-<p>PocoToko comes as two plugins. A plugin is an add-on you install inside Claude Code. The core plugin holds most of it. Search is separate and optional.</p>
-<p><strong>The chat-length meter.</strong> Once you switch it on, it shows how big the current chat is, at the bottom of the screen. When the chat is getting long, it gives one plain warning. Later, a firmer one. It is a warning, not a gate. It never blocks a prompt. Every prompt carries the whole chat, so it helps to see how big that chat has become.</p>
-<p><strong>The hand-off note.</strong> When a chat is long, you run <code>/pocotoko:handoff</code>. It writes a short note: the work in progress, the next step, the key files and any open decision. You start a new chat and give it the note. The new chat begins with that short note instead of the whole old chat, and you keep the thread. The note never holds secrets, keys or passwords.</p>
+<p>Sometimes the trade is worthwhile. If a summary removes thousands of tokens that I no longer need, the smaller requests that follow may justify the initial cost.</p>
+<h2>How PocoToko helps me decide what to do next</h2>
+<p>PocoToko has two plugins. The core plugin helps me manage the conversation. The optional search plugin helps me find specific project information quickly.</p>
+<h3>When should I start a new chat?</h3>
+<p>Once enabled, the chat-length meter shows how much context the current conversation uses. As the chat grows, I get an initial warning and then a stronger one. Neither warning blocks my next prompt.</p>
+<p>If I'm still checking which records the migration could drop, I may need the details we just discussed. If we've settled the design and I'm ready to write the tests, I may need only the decisions we made.</p>
+<h3>What should the next chat remember?</h3>
+<p>The handoff command creates a short note covering work in progress, key files, open decisions and the next step.</p>
 <pre><code>/pocotoko:handoff</code></pre>
-<p><strong>Model and effort rules for helper calls.</strong> A helper call is a side task the AI hands off to a helper (a subagent). Each helper can name its own model and effort level. The kit includes rules for evaluating the complexity of a task and selecting the most appropriate AI model. This ties to the cache. Switching models during an active conversation can invalidate the existing cache, forcing the AI to process the conversation history again. This can increase both processing time and cost.</p>
-<p>An alternative is to delegate the task to a subagent, a separate AI assistant that can use a different model. The subagent completes the assigned task and returns its findings while the primary conversation continues uninterrupted.</p>
-<p>PocoToko provides guidelines for deciding when delegation makes sense and which model best suits the task.</p>
-<p>The prompt cache guide also states that the core plugin's own parts (its hooks and skills: small scripts and instruction files it adds) never force the cache to rebuild.</p>
-<p><strong>Two plain guides.</strong> PocoToko includes two reference guides that explain how to manage AI conversations more efficiently.</p>
-<p>The first explains how prompt caching works, what causes the cache to become invalid, and how to avoid unnecessary processing costs.</p>
-<p>The second offers practical suggestions for reducing unnecessary context, keeping conversations focused, and making better use of available tokens.</p>
-<p>Both guides are written for everyday users and require no programming experience.</p>
-<p><strong>Optional local search.</strong> This is the separate plugin. It is off until you turn it on for a project folder. It is a keyword search over your project's notes and docs. It answers with pointers (file, heading, line), not the text itself. The AI then opens the file itself, with its normal reader. Please read the README's "Before you turn search on" section first. The index the search builds is an unencrypted copy of your file text. Search results also go to the model provider as part of the chat.</p>
-<h2>Being careful is reasonable</h2>
-<p>In today's age, we all need to be cautious about what we install. So here is what you can check for yourself.</p>
+<p>For the migration, I'd want that note to explain how we agreed to handle duplicate email addresses and which tests still need attention. Before I start a fresh chat, I check the note for accuracy and remove any credentials or sensitive details. Then I give the new chat the reviewed note.</p>
+<h3>When does a subagent make sense?</h3>
+<p>Reviewing a migration that could affect customer data takes judgment. Finding every file that calls a particular function is usually simpler. PocoToko's guidelines help Claude assess the task first, then choose a suitable model and reasoning effort.</p>
+<p>If a different model would handle the search more efficiently, Claude Code can delegate it to a separate AI assistant called a <strong>subagent</strong>. The subagent searches the files and reports what it found.</p>
+<p>That lets the main conversation keep its current model, so the provider may still be able to reuse cached work. The subagent consumes tokens too, so a quick search may be cheaper to handle directly. The guidelines help Claude decide when to delegate. They don't automatically switch models.</p>
+<h3>How I use PocoToko's two guides</h3>
+<p>When a task calls for a different model, PocoToko's prompt caching guide helps me decide whether to switch models or let a subagent handle the task. It explains how each choice can affect the work Claude can reuse.</p>
+<p>When PocoToko's meter warns me that a chat is getting long, the second guide helps me decide what to keep. If we've already settled how to handle duplicate accounts, I can use PocoToko's handoff command to preserve that decision and start a fresh chat to write the tests.</p>
+<h3>How local search narrows the reading</h3>
+<p>Suppose I remember that we documented how to handle duplicate accounts, but I can't remember which file contains that decision. Once I enable the optional search plugin for that project, a keyword search returns the file name, heading and line number. Claude can then open the relevant passage directly.</p>
+<p><strong>Local search has privacy implications.</strong> The plugin stores the indexed text locally. That copy is unencrypted. Search results become part of the conversation and can reach the model provider. So can any file contents Claude subsequently reads. Before you enable search, review the README’s “Before you turn search on” section carefully.</p>
+<h2>Security, privacy and transparency</h2>
+<p>Before I install software that can read project files, I want to know what it stores, what it transmits and what remains after I remove it. Here is what you can check before you install PocoToko.</p>
 <ul>
-<li>It is open source under the MIT license. You can read every line before you install it.</li>
-<li>It has no dependencies beyond the tools built into Node.js (a free program that runs JavaScript). No extra packages.</li>
-<li>Its automated tests and checks have run on Windows, macOS and Linux.</li>
-<li>The meter and the search make no network calls of their own.</li>
-<li>It is an independent community project, not made, endorsed or supported by Anthropic.</li>
-<li>Uninstall is three plugin commands, plus removing the meter line if you added it. The README says exactly what is removed and what stays.</li>
+<li>The MIT license lets you inspect, use and modify the source code.</li>
+<li>PocoToko uses built-in Node.js modules and requires no additional packages.</li>
+<li>On Windows, macOS and Linux, we've run automated tests and checks.</li>
+<li>Neither the meter nor the search plugin makes its own network requests.</li>
+<li>PocoToko is an independent community project. Anthropic does not develop, endorse or support it.</li>
+<li>The README explains how to uninstall the plugins, remove the optional meter configuration and identify what remains.</li>
 </ul>
-<p>The README also lists what is not yet proven. I would rather you see that list up front than be surprised later.</p>
-<p>I built PocoToko with my AI Agent Team, and I use it on my own work.</p>
-<h2>Two ways in</h2>
-<p><strong>Install it.</strong> You need Node.js 22 or later and a recent Claude Code (the README lists the minimum version). Then run one command in a terminal (the text window where you type commands):</p>
-<pre><code>claude plugin install pocotoko --marketplace robguida/pocotoko
-</code></pre>
-<p>To show the meter, run <code>/pocotoko:meter-statusline</code>.</p>
+<p>The README also identifies what we haven't verified yet.</p>
+<h2>Getting started</h2>
+<p>PocoToko requires Node.js 22 or later. The README lists the minimum Claude Code version. If your terminal recognizes the <code>claude</code> command, you can install the core plugin directly.</p>
+<pre><code>claude plugin install pocotoko --marketplace robguida/pocotoko</code></pre>
+<p>In Claude Code, run this command to display the meter.</p>
 <pre><code>/pocotoko:meter-statusline</code></pre>
-<p><strong>A snag I hit myself.</strong> I use Claude Code inside VS Code, the code editor, through its extension, on Windows. I typed <code>/plugin marketplace add robguida/pocotoko</code> in the VS Code chat panel. It answered: "/plugin isn't available in this environment." Then I tried a terminal. In PowerShell (the Windows terminal), a command starting with <code>claude</code> was "not recognized". With only the VS Code extension, the <code>claude</code> program is not on your PATH (the list of folders your computer looks in when you type a program's name). My computer also found an old Node.js first, version 20, and PocoToko needs 22 or newer.</p>
-<p>Three things fixed it:</p>
-<ol>
-<li>I updated Node.js.</li>
-<li>I ran these two lines in a PowerShell terminal. They use the <code>claude.exe</code> that comes inside the extension's own folder. Swap in your own values: <code>&lt;you&gt;</code> is your Windows user name, and <code>&lt;version&gt;</code> is the number in the extension folder's name on your computer. The first line tells Claude Code where the kit lives. The second installs it.<pre><code>&amp; "C:\Users\&lt;you&gt;\.vscode\extensions\anthropic.claude-code-&lt;version&gt;-win32-x64\resources\native-binary\claude.exe" plugin marketplace add robguida/pocotoko
-&amp; "C:\Users\&lt;you&gt;\.vscode\extensions\anthropic.claude-code-&lt;version&gt;-win32-x64\resources\native-binary\claude.exe" plugin install pocotoko@pocotoko
-</code></pre></li>
-<li>I fully quit VS Code (every window) and opened it again.</li>
-</ol>
-<p>After that it worked. The PocoToko commands showed up in the chat, the chat-length warning appeared, and a hand-off note was written. I have only tried this on one Windows computer.</p>
-<p><strong>Or just follow along.</strong> I will keep writing here about how I use it in my own work.</p>
-<p>Whichever you are comfortable with is fine. If you want to look first, <a href="/go/long-ai-chat-1" target="_blank" rel="nofollow noopener" aria-describedby="new-tab-note">read the code on GitHub</a>. No strings attached.</p>
+<h3>A note for Windows and VS Code users</h3>
+<p>On my Windows computer, the VS Code chat panel didn't support the plugin command I tried. The extension already included the Claude Code executable, but PowerShell didn't recognize the <code>claude</code> command. Windows also selected Node.js 20 first.</p>
+<p>After updating Node.js, I used the extension's bundled executable to install PocoToko. I closed every VS Code window and reopened the editor. The commands appeared, the meter displayed a warning and Claude generated a handoff note. I verified that setup on one Windows computer only.</p>
+<h2>Why I built PocoToko</h2>
+<p>When I built PocoToko, I was just trying to make my own tokens last longer. I wanted to start a new chat without having to explain everything all over again.</p>
+<p>I thought about selling it. But with so much uncertainty about how AI will affect our jobs, I figured other developers might find it useful, too. So I made it free and open source. That way, we can keep improving it together.</p>
+<p><a href="/go/long-ai-chat-1" target="_blank" rel="nofollow noopener" aria-describedby="new-tab-note">Explore PocoToko on GitHub</a></p>
 
   </article>
 </main>
