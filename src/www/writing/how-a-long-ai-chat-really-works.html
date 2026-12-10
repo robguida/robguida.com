@@ -207,10 +207,10 @@
     </header>
 
 <p>This is a reminder. PocoToko is out, and anyone can use it. It is a free, open-source kit for Claude Code, Anthropic's AI coding tool. No strings attached.</p>
-<p>This is not a feature list. It explains what happens underneath. Once you see how a chat works, it is easier to see what each part of the kit is for.</p>
+<p>This is not a feature list. It explains what happens underneath. Once you understand how a chat works, the purpose of each component becomes clear.</p>
 <h2>Every prompt sends the whole chat again</h2>
 <p>A prompt is the message you type. A token is a small piece of text, about a word or part of a word. AI tools measure text in tokens.</p>
-<p>Here is the part most people miss. The AI does not remember your chat between messages. Each time you send a prompt, the tool sends the whole chat so far. Your first message, every answer, every file it read, and then your new line at the end.</p>
+<p>Here is the part most people miss. The AI does not remember your chat between messages. Each time you submit a prompt, the AI tool typically sends the conversation history, beginning with your first prompt and ending with your latest submission.</p>
 <p>So message forty is not the same size as message four. Each new turn carries everything before it. The chat gets heavier as it grows.</p>
 <h2>The cache, and why it matters</h2>
 <p>A cache is a stored copy of work already done. When the start of your chat is exactly the same as last time, the provider can recognise it and reuse that work. It does not have to read it all from scratch.</p>
@@ -231,9 +231,14 @@
 <p><strong>The chat-length meter.</strong> Once you switch it on, it shows how big the current chat is, at the bottom of the screen. When the chat is getting long, it gives one plain warning. Later, a firmer one. It is a warning, not a gate. It never blocks a prompt. Every prompt carries the whole chat, so it helps to see how big that chat has become.</p>
 <p><strong>The hand-off note.</strong> When a chat is long, you run <code>/pocotoko:handoff</code>. It writes a short note: the work in progress, the next step, the key files and any open decision. You start a new chat and give it the note. The new chat begins with that short note instead of the whole old chat, and you keep the thread. The note never holds secrets, keys or passwords.</p>
 <pre><code>/pocotoko:handoff</code></pre>
-<p><strong>Model and effort rules for helper calls.</strong> A helper call is a side task the AI hands off to a helper (a subagent). Each helper can name its own model and effort level. The kit includes rules for sizing a task first, then choosing. This ties to the cache. Switching the main chat's model rebuilds its cache, so the guide suggests sending that work to a helper instead. The rules are guidance the AI reads. They set no model of their own.</p>
+<p><strong>Model and effort rules for helper calls.</strong> A helper call is a side task the AI hands off to a helper (a subagent). Each helper can name its own model and effort level. The kit includes rules for evaluating the complexity of a task and selecting the most appropriate AI model. This ties to the cache. Switching models during an active conversation can invalidate the existing cache, forcing the AI to process the conversation history again. This can increase both processing time and cost.</p>
+<p>An alternative is to delegate the task to a subagent, a separate AI assistant that can use a different model. The subagent completes the assigned task and returns its findings while the primary conversation continues uninterrupted.</p>
+<p>PocoToko provides guidelines for deciding when delegation makes sense and which model best suits the task.</p>
 <p>The prompt cache guide also states that the core plugin's own parts (its hooks and skills: small scripts and instruction files it adds) never force the cache to rebuild.</p>
-<p><strong>Two plain guides.</strong> One explains the cache and what rebuilds it. The other lists optional habits for keeping a chat lean and tidy. Anyone can read them.</p>
+<p><strong>Two plain guides.</strong> PocoToko includes two reference guides that explain how to manage AI conversations more efficiently.</p>
+<p>The first explains how prompt caching works, what causes the cache to become invalid, and how to avoid unnecessary processing costs.</p>
+<p>The second offers practical suggestions for reducing unnecessary context, keeping conversations focused, and making better use of available tokens.</p>
+<p>Both guides are written for everyday users and require no programming experience.</p>
 <p><strong>Optional local search.</strong> This is the separate plugin. It is off until you turn it on for a project folder. It is a keyword search over your project's notes and docs. It answers with pointers (file, heading, line), not the text itself. The AI then opens the file itself, with its normal reader. Please read the README's "Before you turn search on" section first. The index the search builds is an unencrypted copy of your file text. Search results also go to the model provider as part of the chat.</p>
 <h2>Being careful is reasonable</h2>
 <p>In today's age, we all need to be cautious about what we install. So here is what you can check for yourself.</p>
